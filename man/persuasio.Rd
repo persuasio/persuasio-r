@@ -19,7 +19,7 @@ persuasio(
 \itemize{
 \item \code{"apr"}: Average persuasion rate bounds for binary outcome, treatment and instrument
 \item \code{"lpr"}: Local persuasion rate bounds for binary outcome, treatment and instrument
-\item \code{"yz"}: Average and local persuasion rate bounds using binary outcome and instrument only
+\item \code{"yz"}: Average persuasion rate bounds using binary outcome and instrument only
 \item \code{"calc"}: Average and local persuasion rate calculation from summary statistics
 }}
 

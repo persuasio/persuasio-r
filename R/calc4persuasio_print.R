@@ -46,6 +46,15 @@ print.calc4persuasio <- function(x, digits = 4, ...) {
   if (x$case == "no exposure rates") {
     cat("\nNote: Exposure rates, Pr(t=1|z) for z=0,1, are missing.\n")
   }
+  if (x$inputs$y1 == x$inputs$y0) {
+    cat("\nNote: The LPR is zero whenever it is well-defined.\n")
+  }
+  if (x$lpr_status == "conditional") {
+    cat("\nNote: These inputs do not guarantee that the LPR is well-defined.\n")
+  }
+  if (!x$apr_ub_attained) {
+    cat("\nNote: The APR upper bound of 1 is not attained.\n")
+  }
 
   cat("\n")
 

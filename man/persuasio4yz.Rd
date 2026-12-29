@@ -72,6 +72,9 @@ correction using the analytical standard error for the lower-bound estimator
 returned by \code{\link{aprlb}}. The upper bound is fixed at 1. If the lower
 bound standard error is unavailable, use \code{method = "bootstrap"} instead.
 
+If the outcome probabilities are zero for both values of the instrument, the
+upper bound of 1 is not attained.
+
 When \code{method = "bootstrap"}, the function constructs the confidence
 interval from empirical quantiles of jointly resampled lower and upper bound
 estimates. For reproducible bootstrap results, call \code{set.seed()} before
