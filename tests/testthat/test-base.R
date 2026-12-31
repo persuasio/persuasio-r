@@ -39,7 +39,7 @@ test_that("lpr4ytz works with required inputs only", {
 test_that("calc4persuasio works independently of data", {
   res <- calc4persuasio(y1 = 0.6, y0 = 0.3, e1 = 0.7, e0 = 0.2)
   expect_s3_class(res, "calc4persuasio")
-  expect_named(res, c("apr", "lpr", "inputs", "case"))
+  expect_named(res, c("apr", "lpr", "inputs", "case", "lpr_status", "apr_ub_attained"))
   expect_length(res$apr, 2)
   expect_length(res$lpr, 2)
   expect_true(res$apr["lower"] <= res$apr["upper"])

@@ -217,6 +217,13 @@ calc4persuasio(
 )
 ```
 
+With exposure rates and a positive effect, the upper bound on the local
+persuasion rate is `(y1 - y0) / max(y1 - y0, e1 - e0 - y0)`. It equals 1 in this
+example, but it can be smaller. If `y1 = y0`, the local persuasion rate is zero
+whenever it is well-defined; `lpr_status` in the result says whether the inputs
+guarantee this. The formula follows the
+[corrections to Jun and Lee (2023)](https://github.com/persuasio/corrections-JunLee-JPE).
+
 ### `aprlb`: Lower Bound on the Average Persuasion Rate
 
 `aprlb` estimates the lower bound on the average persuasion rate (APR)
@@ -384,7 +391,8 @@ estimation, then adds confidence intervals via the chosen inference `method`:
   into a single interval using either a Stoye (2009) normal correction or
   bootstrap resampling.
 - `persuasio4yz` uses only the reduced-form relationship between outcome and
-  instrument; the upper bound is fixed at 1.
+  instrument; the upper bound is fixed at 1. This value is not attained if the
+  outcome probabilities are zero for both values of the instrument.
 - `persuasio4ytz2lpr` calls `lpr4ytz` for the LPR point estimate and wraps it
   with a standard normal or bootstrap confidence interval.
 

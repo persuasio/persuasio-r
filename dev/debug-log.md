@@ -9,6 +9,22 @@ Add new entries at the top. Format: date · function(s) · issue · status.
 
 ---
 
+## [2026-07-28] Second revised CRAN submission
+
+**Files:** `R/calc4persuasio_print.R`, `man/print.calc4persuasio.Rd`,
+`cran-comments.md`, `CRAN-SUBMISSION`  
+**Issue:** CRAN requested `\value` documentation for exported S3 print methods.
+Pull request #2 added the missing `\value` tags. A follow-up maintainer edit
+refined the `print.calc4persuasio()` value text so it describes APR and LPR
+bounds computed from summary statistics, together with the input probabilities,
+rather than standard errors or confidence intervals.  
+**Status:** Fixed and resubmitted to CRAN. Local macOS `devtools::check()` passed
+with 0 errors, 0 warnings, and 0 notes. Windows R-devel win-builder passed with
+0 errors, 0 warnings, and 1 expected new-submission NOTE. The revised submission
+was uploaded from commit `934c527`.
+
+---
+
 ## [2026-06-02] Post-PR documentation cleanup after interface refactor
 
 **Files:** `README.Rmd`, `README.md`, `vignettes/getting-started.Rmd`,

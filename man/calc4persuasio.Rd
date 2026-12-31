@@ -3,7 +3,7 @@
 \name{calc4persuasio}
 \alias{calc4persuasio}
 \title{Calculate the effect of persuasion when information on Pr(y=1|z) and
-optimally Pr(t=1|z) for each z=0,1 is available}
+optionally Pr(t=1|z) for each z=0,1 is available}
 \usage{
 calc4persuasio(y1, y0, e1 = NULL, e0 = NULL)
 }
@@ -20,15 +20,26 @@ calc4persuasio(y1, y0, e1 = NULL, e0 = NULL)
 An object of class \code{calc4persuasio}, a list containing:
 \item{apr}{numeric vector: lower and upper bound} \item{lpr}{numeric
 vector: lower and upper bound} \item{inputs}{input values} \item{case}{case
-identifier}
+identifier} \item{lpr_status}{\code{"defined"} if the inputs guarantee that
+the LPR is well-defined, \code{"conditional"} if they do not}
+\item{apr_ub_attained}{logical: \code{FALSE} if the APR upper bound is not
+attained}
 }
 \description{
 \strong{calc4persuasio} calculates the effect of persuasion when information on
-Pr(y=1|z) and optimally Pr(t=1|z) for each z=0,1 is available. The inputs are
+Pr(y=1|z) and optionally Pr(t=1|z) for each z=0,1 is available. The inputs are
 y1, y0, e1, and e0, corresponding to estimates of \eqn{P(y=1 \mid z=1)},
 \eqn{P(y=1 \mid z=0)}, \eqn{P(t=1 \mid z=1)}, and \eqn{P(t=1 \mid z=0)}.
 }
 \details{
+The model requires \eqn{0 \le y0 \le y1 \le 1} and \eqn{y0 < 1}. With exposure
+rates, it also requires \eqn{0 \le e0 < e1 \le 1} and
+\eqn{y1 - y0 \le e1 - e0}; this last comparison allows for rounding (up to
+1e-10). Other inputs, or only one of e1 and e0, produce an error.
+
+If y1 = y0, the LPR is zero whenever it is well-defined. If y1 = y0 = 0 and no
+exposure rates are given, the APR upper bound of 1 is not attained.
+
 The outputs of this command are the lower and upper bounds on the average
 persuasion rate (APR) as well as the lower and upper bounds on the local
 persuasion rate (LPR).
@@ -54,4 +65,6 @@ calc4persuasio(
 Sung Jae Jun and Sokbae Lee (2023). Identifying the Effect of
 Persuasion. \emph{Journal of Political Economy}, 131(8).
 \url{doi:10.1086/724114}
+
+Corrections: \url{https://github.com/persuasio/corrections-JunLee-JPE}
 }
