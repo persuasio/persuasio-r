@@ -59,6 +59,8 @@
 #'   Persuasion. _Journal of Political Economy_, 131(8).
 #'   <doi:10.1086/724114>
 #'
+#'   Corrections: <https://github.com/persuasio/corrections-JunLee-JPE>
+#'
 #'
 #' @seealso \code{\link{aprlb}}, \code{\link{aprub}},
 #'   \code{\link{persuasio4ytz}}, \code{\link{persuasio}}

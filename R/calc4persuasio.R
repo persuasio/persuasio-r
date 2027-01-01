@@ -11,12 +11,12 @@
 #' \eqn{y1 - y0 \le e1 - e0}; this last comparison allows for rounding (up to
 #' 1e-10). Other inputs, or only one of e1 and e0, produce an error.
 #'
-#' If y1 = y0, the LPR is zero whenever it is well-defined. If y1 = y0 = 0 and no
-#' exposure rates are given, the APR upper bound of 1 is not attained.
+#' If y1 = y0, the local
+#' persuasion rate (LPR) is zero whenever it is well-defined. If y1 = y0 = 0 and no
+#' exposure rates are given, the average
+#' persuasion rate (APR) upper bound of 1 is not attained.
 #'
-#' The outputs of this command are the lower and upper bounds on the average
-#' persuasion rate (APR) as well as the lower and upper bounds on the local
-#' persuasion rate (LPR).
+#' The outputs of this command are the lower and upper bounds on the APR as well as the lower and upper bounds on the LPR.
 #'
 #'
 #' @param y1 mean outcome under z = 1
