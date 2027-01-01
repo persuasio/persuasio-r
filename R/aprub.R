@@ -1,8 +1,8 @@
 #' Estimate the upper bound of the average persuasion rate
 #'
 #' @description Estimates the upper bound on the average persuasion rate (APR)
-#'   following Jun and Lee (2023). Requires a binary outcome, a binary
-#'   treatment, and a binary instrument. Covariates may optionally be supplied,
+#'   under Theorem 2 of Jun and Lee (2023). It assumes monotone treatment response and requires joint observability of the binary outcome, binary
+#'   treatment, and binary instrument. Covariates may optionally be supplied,
 #'   in which case separate models are fit on the z = 1 and z = 0 subgroups and
 #'   standard errors are not available. With covariates, there are two model
 #'   specifications: `no_interaction`and `interaction`.
@@ -34,8 +34,6 @@
 #' @references Sung Jae Jun and Sokbae Lee (2023). Identifying the Effect of
 #'   Persuasion. _Journal of Political Economy_, 131(8).
 #'   <doi:10.1086/724114>
-#'
-#'   Corrections: <https://github.com/persuasio/corrections-JunLee-JPE>
 #'
 #'
 #' @examples
@@ -129,7 +127,7 @@ aprub <- function(y, t, z, x = NULL, model = "no_interaction", data) {
     G <- matrix(0, nrow = 1, ncol = k)
     G[1, idx_a0] <- 1 / (1 - beta_0)
     G[1, idx_a1] <- 1 / (1 - beta_0)
-    G[1, idx_b0] <- -(alpha_0 + alpha_1 - 1) / ((1 - beta_0)^2)
+    G[1, idx_b0] <- (alpha_0 + alpha_1 - 1) / ((1 - beta_0)^2)
 
     se <- sqrt(as.numeric(G %*% V %*% t(G)))
 
