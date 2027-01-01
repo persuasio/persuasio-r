@@ -38,8 +38,8 @@ A list with:
 }
 \description{
 Estimates the upper bound on the average persuasion rate (APR)
-following Jun and Lee (2023). Requires a binary outcome, a binary
-treatment, and a binary instrument. Covariates may optionally be supplied,
+under Theorem 2 of Jun and Lee (2023). It assumes monotone treatment response and requires joint observability of the binary outcome, binary
+treatment, and binary instrument. Covariates may optionally be supplied,
 in which case separate models are fit on the z = 1 and z = 0 subgroups and
 standard errors are not available. With covariates, there are two model
 specifications: \code{no_interaction}and \code{interaction}.
