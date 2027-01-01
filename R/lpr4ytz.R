@@ -37,8 +37,6 @@
 #'   Persuasion. _Journal of Political Economy_, 131(8).
 #'   <doi:10.1086/724114>
 #'
-#'   Corrections: <https://github.com/persuasio/corrections-JunLee-JPE>
-#'
 #'
 #' @examples
 #' # Example 1: No covariates
