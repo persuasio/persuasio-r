@@ -49,6 +49,7 @@
 #'   Persuasion. _Journal of Political Economy_, 131(8).
 #'   <doi:10.1086/724114>
 #'
+#'
 #' @seealso \code{\link{aprlb}}, \code{\link{aprub}}, \code{\link{lpr4ytz}},
 #'   \code{\link{calc4persuasio}}
 #'

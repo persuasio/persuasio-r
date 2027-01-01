@@ -15,6 +15,7 @@
 * These changes incorporate the corrections to Jun and Lee (2023):
   <https://github.com/persuasio/corrections-JunLee-JPE>. Estimates from
   `persuasio()` with `est = "apr"`, `"lpr"`, or `"yz"` are unchanged.
+* Added missing-covariate checks in `aprlb()`, `aprub()`, and `lpr4ytz()`. Functions now stop with an informative error message rather than silently dropping observations with missing covariates.
 
 # persuasio 0.1.0
 

@@ -60,6 +60,7 @@
 #'   <doi:10.1086/724114>
 #'
 #'
+#'
 #' @seealso \code{\link{aprlb}}, \code{\link{aprub}},
 #'   \code{\link{persuasio4ytz}}, \code{\link{persuasio}}
 #'

@@ -1,8 +1,8 @@
 #' Estimate the upper bound of the average persuasion rate
 #'
 #' @description Estimates the upper bound on the average persuasion rate (APR)
-#'   following Jun and Lee (2023). Requires a binary outcome, a binary
-#'   treatment, and a binary instrument. Covariates may optionally be supplied,
+#'   under Theorem 2 of Jun and Lee (2023). It assumes monotone treatment response and requires joint observability of the binary outcome, binary
+#'   treatment, and binary instrument. Covariates may optionally be supplied,
 #'   in which case separate models are fit on the z = 1 and z = 0 subgroups and
 #'   standard errors are not available. With covariates, there are two model
 #'   specifications: `no_interaction`and `interaction`.
@@ -64,10 +64,18 @@ aprub <- function(y, t, z, x = NULL, model = "no_interaction", data) {
   z_vec <- data[[z]]
   t_vec <- data[[t]]
 
+  # Check for missing values in outcome, treatment and instrument
   if (anyNA(y_vec)) stop(paste0("remove or impute NA in ", y, " before proceeding. Must be binary."))
   if (anyNA(t_vec)) stop(paste0("remove or impute NA in ", t, " before proceeding. Must be binary."))
   if (anyNA(z_vec)) stop(paste0("remove or impute NA in ", z, " before proceeding. Must be binary."))
 
+  # Check for missing values in covariates
+  if (!is.null(x)) {
+    x_frame <- model.frame(reformulate(x), data = data, na.action = na.pass)
+    if (anyNA(x_frame)) stop("remove or impute NA in the covariates (x) before proceeding.")
+  }
+
+  # Check binary variables
   if (!all(y_vec %in% c(0,1))) stop(paste0(y, " must be binary"))
   if (!all(t_vec %in% c(0,1))) stop(paste0(t, " must be binary"))
   if (!all(z_vec %in% c(0,1))) stop(paste0(z, " must be binary"))
@@ -127,7 +135,7 @@ aprub <- function(y, t, z, x = NULL, model = "no_interaction", data) {
     G <- matrix(0, nrow = 1, ncol = k)
     G[1, idx_a0] <- 1 / (1 - beta_0)
     G[1, idx_a1] <- 1 / (1 - beta_0)
-    G[1, idx_b0] <- -(alpha_0 + alpha_1 - 1) / ((1 - beta_0)^2)
+    G[1, idx_b0] <- (alpha_0 + alpha_1 - 1) / ((1 - beta_0)^2)
 
     se <- sqrt(as.numeric(G %*% V %*% t(G)))
 
